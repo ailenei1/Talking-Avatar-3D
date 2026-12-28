@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101522">
+  <title>TalkingAvatar3D | AI Conversation</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">◉</span><span>Talking<span class="brand-accent">Avatar</span><small>3D · LOCAL AI</small></span></a>
+      <div class="top-actions">
+        <span id="connection" class="status-pill"><i></i> Verific Ollama...</span>
+        <a class="github-link" href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> REAL-TIME CONVERSATIONAL AVATAR</div>
+        <h1>O conversație.<br><em>O prezență 3D.</em></h1>
+        <p>Un avatar procedural care vorbește cu ajutorul unui model lingvistic local, cu animație facială ghidată de viseme.</p>
+        <div class="feature-tags"><span>● Ollama LLM</span><span>◈ Three.js</span><span>⌁ Viseme Lip-Sync</span></div>
+      </div>
+      <div class="avatar-panel">
+        <div class="panel-top"><span>AVATAR INSTANCE</span><span class="live-dot">● LIVE</span></div>
+        <div id="avatar-canvas" class="avatar-canvas">
+          <div class="avatar-glow"></div>
+          <div class="canvas-loading" id="canvas-loading">Se inițializează scena 3D...</div>
+        </div>
+        <div class="avatar-caption"><span class="avatar-indicator"></span><span id="avatar-state">În așteptare</span><span class="fps-label" id="fps">-- FPS</span></div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="chat-card">
+        <div class="card-heading"><div><span class="section-kicker">INTERACȚIUNE</span><h2>Vorbește cu avatarul</h2></div><button id="clear-chat" class="icon-button" title="Șterge conversația">↺</button></div>
+        <div id="messages" class="messages">
+          <div class="message assistant"><div class="message-avatar">A</div><div class="bubble"><b>Avatar</b><p>Salut! Sunt avatarul tău 3D. Îmi poți scrie în română sau engleză. Asigură-te că Ollama este pornit.</p></div></div>
+        </div>
+        <form id="chat-form" class="composer">
+          <textarea id="user-input" rows="1" maxlength="4000" placeholder="Scrie un mesaj..." aria-label="Mesaj"></textarea>
+          <button id="send-button" type="submit" class="send-button" aria-label="Trimite">➤</button>
+        </form>
+        <div class="composer-footer"><span>Enter pentru trimitere · Shift+Enter pentru rând nou</span><button id="stop-speech" class="text-button">■ Oprește vocea</button></div>
+      </div>
+
+      <aside class="settings-card">
+        <div class="card-heading"><div><span class="section-kicker">CONFIGURARE</span><h2>Setări avatar</h2></div><span class="settings-icon">⚙</span></div>
+        <label class="field-label" for="language">Limba conversației</label>
+        <select id="language"><option value="ro">Română</option><option value="en">English</option></select>
+        <label class="field-label" for="voice-select">Voce disponibilă în browser</label>
+        <select id="voice-select"><option value="">Voce implicită</option></select>
+        <div class="toggle-row"><div><b>Sinteză vocală</b><small>Web Speech API · local în browser</small></div><label class="switch"><input id="speech-enabled" type="checkbox" checked><span></span></label></div>
+        <div class="toggle-row"><div><b>Animație facială</b><small>Viseme + interpolare continuă</small></div><label class="switch"><input id="animation-enabled" type="checkbox" checked><span></span></label></div>
+        <div class="divider"></div>
+        <div class="metric-row"><span>Model LLM</span><b id="model-name">Se încarcă...</b></div>
+        <div class="metric-row"><span>Motor grafic</span><b>Three.js / WebGL</b></div>
+        <div class="metric-row"><span>Limbi</span><b>RO / EN</b></div>
+        <div class="info-note"><span>ⓘ</span><p>Vocea este furnizată de browser și depinde de vocile instalate în Windows. Pentru cele mai bune rezultate, folosește Chrome sau Edge.</p></div>
+      </aside>
+    </section>
+    <footer><span>TALKINGAVATAR3D · PROIECT UNIVERSITAR DE GRAFICĂ PE CALCULATOR</span><span>LLM LOCAL · PROCEDURAL 3D · VISEME</span></footer>
+  </main>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
